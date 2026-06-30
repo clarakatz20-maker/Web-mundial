@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagina Mundial - Gutierrez y Katz</title>
+    <style>
+        /* Estilos Generales y Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f6;
+        }
+
+        /* Barra de Navegación */
+        nav {
+            background-color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            text-align: center;
+        }
+        nav a {
+            margin: 0 12px;
+            text-decoration: none;
+            color: #4a90e2;
+            font-weight: bold;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+        nav a:hover {
+            color: #2a64ad;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Títulos */
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin: 30px 0;
+            font-size: 2.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: #4a90e2;
+            border-radius: 2px;
+        }
+        h2 {
+            text-align: center;
+            color: #34495e;
+            margin: 40px 0 20px;
+        }
+
+        /* Secciones de Imágenes y Mapas */
+        .media-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .media-container img, .media-container iframe {
+            max-width: 100%;
+            height: auto;
+            border: none;
+        }
+
+        /* Grid de Grupos (Organiza las tablas en columnas en pantallas grandes) */
+        .grupos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        /* Tarjetas de Grupos y Tablas */
+        .grupo-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+        .grupo-card:hover {
+            transform: translateY(-5px);
+        }
+        .grupo-card h3 {
+            text-align: center;
+            color: #4a90e2;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f2f8ff;
+            padding-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th, td {
+            padding: 10px 12px;
+            font-size: 0.9rem;
+        }
+        th {
+            background-color: #4a90e2;
+            color: white;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fbc6; /* Un sutil tono diferente para filas pares */
+            background-color: #f9fbfd;
+        }
+        tr: border-bottom {
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Sección de Predicciones */
+        .prediccion-box {
+            background-color: #fff;
+            border-left: 6px solid #4a90e2;
+            padding: 30px;
+            margin: 50px 0;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .prediccion-box h2 {
+            text-align: left;
+            color: #4a90e2;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+        .prediccion-item {
+            margin-bottom: 20px;
+        }
+        .prediccion-item h4 {
+            color: #2c3e50;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .prediccion-item p {
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #aaa;
+            font-size: 0.85rem;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menú de Navegación -->
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#fase-grupos">Fase de Grupos</a>
+        <a href="#ciudad-sede">Ciudad Sede</a>
+        <a href="#mi-prediccion">Mi Predicción</a>
+    </nav>
+
+    <div class="container">
+        
+        <!-- Encabezado Principal -->
+        <header id="inicio">
+            <h1>Mundial 2026 - Fase de Grupos</h1>
+        </header>
+
+        <!-- Cantidad de selecciones -->
+        <section>
+            <h2>Cantidad de selecciones participantes</h2>
+            <div class="media-container">
+                <img src="https://img.asmedia.epimg.net/resizer/v2/LMVTCBJJTNCYNCIEX6JS2ZBUJE.png?auth=bede69c6c9aa5250385d1a579eb41a019f89740f0051c9012e646d53f412fb40&width=1200&height=675&focal=496%2C247" alt="Selecciones participantes" width="600">
+            </div>
+        </section>
+
+        <!-- Contenedor de la Fase de Grupos -->
+        <section id="fase-grupos">
+            <h2>Grupos del Torneo</h2>
+            
+            <div class="grupos-grid">
+                
+                <!-- Grupo A -->
+                <div class="grupo-card">
+                    <h3>Grupo A</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Selección</th>
+                                <th>Conf.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>México</td><td>CONCACAF</td></tr>
+                            <tr><td>Sudáfrica</td><td>CAF</td></tr>
+                            <tr><td>Corea del Sur</td><td>AFC</td></tr>
+                            <tr><td>Chequia</td><td>UEFA</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Grupo B -->
+                <div class="grupo-card">
+                    <h3>Grupo B</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Selección</th>
+                                <th>Conf.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Canadá</td><td>CONCACAF</td></tr>
+                            <tr><td>Bosnia y Herz.</td><td>UEFA</td></tr>
+                            <tr><td>Catar</td><td>AFC</td></tr>
+                            <tr><td>Suiza</td><td>UEFA</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Grupo C -->
+                <div class="grupo-card">
+                    <h3>Grupo C</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Selección</th>
+                                <th>Conf.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Brasil</td><td>CONMEBOL</td></tr>
+                            <tr><td>Marruecos</td><td>CAF</td></tr>
+                            <tr><td>Haití</td><td>CONCACAF</td></tr>
+                            <tr><td>Escocia</td><td>UEFA</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Grupo D -->
+                <div class="grupo-card">
+                    <h3>Grupo D</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Selección</th>
+                                <th>Conf.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Estados Unidos</td><td>CONCACAF</td></tr>
+                            <tr><td>Paraguay</td><td>CONMEBOL</td></tr>
+                            <tr><td>Australia</td><td>AFC</td></tr>
+                            <tr><td>Turquía</td><td>UEFA</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Grupo E -->
+                <div class="grupo-card">
+                    <h3>Grupo E</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Selección</th>
+                                <th>Conf.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Alemania</td><td>UEFA</td></tr>
+                            <tr><td>Curaçao</td><td>CONCACAF</td></tr>
+                            <tr><td>Costa de Marfil</td><td>CAF</td></tr>
+                            <tr><td>Ecuador</td><td>CONMEBOL</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Grupo F -->
+                <div class="grupo-card">
+                    <h3>Grupo F</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Selección</th>
+                                <th>Conf.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Países Bajos</td><td>UEFA</td></tr>
+                            <tr><td>Japón</td><td>AFC</td></tr>
+                            <tr><td>Suecia</td><td>UEFA</td></tr>
+                            <tr><td>Túnez</td><td>CAF</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Grupo G -->
+                <div class="grupo-card">
+                    <h3>Grupo G</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Selección</th>
+                                <th>Conf.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Bélgica</td><td>UEFA</td></tr>
+                            <tr><td>Egipto</td><td>CAF</td></tr>
+                            <tr><td>Irán</td><td>AFC</td></tr>
+                            <tr><td>Nueva Zelanda</td><td>OFC</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Grupo H -->
+                <div class="grupo-card">
+                    <h3>Grupo H</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Selección</th>
+                                <th>Conf.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>España</td><td>UEFA</td></tr>
+                            <tr><td>Cabo Verde</td><td>CAF</td></tr>
+                            <tr><td>Arabia Saudita</td><td>AFC</td></tr>
+                            <tr><td>Uruguay</td><td>CONMEBOL</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Grupo I -->
+                <div class="grupo-card">
+                    <h3>Grupo I</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Selección</th>
+                                <th>Conf.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Francia</td><td>UEFA</td></tr>
+                            <tr><td>Senegal</td><td>CAF</td></tr>
+                            <tr><td>Irak</td><td>AFC</td></tr>
+                            <tr><td>Noruega</td><td>UEFA</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Grupo J -->
+                <div class="grupo-card">
+                    <h3>Grupo J</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Selección</th>
+                                <th>Conf.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Argentina</td><td>CONMEBOL</td></tr>
+                            <tr><td>Argelia</td><td>CAF</td></tr>
+                            <tr><td>Austria</td><td>UEFA</td></tr>
+                            <tr><td>Jordania</td><td>AFC</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Grupo K -->
+                <div class="grupo-card">
+                    <h3>Grupo K</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Selección</th>
+                                <th>Conf.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Portugal</td><td>UEFA</td></tr>
+                            <tr><td>RD Congo</td><td>CAF</td></tr>
+                            <tr><td>Uzbekistán</td><td>AFC</td></tr>
+                            <tr><td>Colombia</td><td>CONMEBOL</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Grupo L -->
+                <div class="grupo-card">
+                    <h3>Grupo L</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Selección</th>
+                                <th>Conf.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Inglaterra</td><td>UEFA</td></tr>
+                            <tr><td>Croacia</td><td>UEFA</td></tr>
+                            <tr><td>Ghana</td><td>CAF</td></tr>
+                            <tr><td>Panamá</td><td>CONCACAF</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Sede / Mapa -->
+        <section id="ciudad-sede">
+            <h2>Ciudad Sede</h2>
+            <div class="media-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3765.5283660558966!2d-99.15310262580984!3d19.302865744813264!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ce005208010919%3A0x9761ee695190b694!2sEstadio%20Ciudad%20de%20M%C3%A9xico!5e0!3m2!1ses!2sar!4v1782218652069!5m2!1ses!2sar" width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+
+        <!-- Sección de Predicciones -->
+        <section id="mi-prediccion" class="prediccion-box">
+            <h2>Mi Predicción para el Mundial 2026</h2> 
+
+            <div class="prediccion-item">
+                <h4>¿Qué selección será campeona?</h4>
+                <p>En mi opinión, la selección que saldrá campeona del mundo será Argentina, por segunda vez consecutiva, ya que veo a la selección de un país muy fuerte.</p>
+            </div>
+            
+            <div class="prediccion-item">
+                <h4>¿Qué dos selecciones jugarán la final?</h4>
+                <p>Para mí, los dos países que se enfrentarán en la final son, nuevamente, Argentina y Francia, ya que ambos son muy buenos candidatos para salir campeones.</p>
+            </div>
+
+            <div class="prediccion-item">
+                <h4>¿Qué jugador podría destacarse durante el torneo?</h4>
+                <p>Yo creo que el jugador que más se va a destacar es Lionel Messi. Creo que hay muchos jugadores que se podrían destacar, pero hoy en día él es uno de los mejores y, desde que empezó el mundial, viene muy bien.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 - Gutiérrez y Katz</p>
+    </footer>
+
+</body>
+</html>
